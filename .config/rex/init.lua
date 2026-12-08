@@ -140,6 +140,28 @@ rex.action{
 
 rex.bind("shift+cmd+n", "new_thread")
 
+rex.action{
+  name = "ai_usage",
+  title = "Show AI Usage…",
+  category = "Coding Agents",
+  description = "Show remaining Codex and Claude quota from CodexBar.",
+  run = function(ctx)
+    local script = os.getenv("HOME") .. "/.config/rex/ai-usage.py"
+    return assert(rex.session.new_layer{
+      window_id = ctx.window_id,
+      bounds = { 0.29, 0.365, 0.42, 0.27 },
+      focus = true,
+      layout = rex.layout.block{
+        flavor = SHELL, label = "AI usage",
+        options = { command = { "/usr/bin/python3", script, "--pane" }, shell = "none",
+                    exit = { on_completion = true } },
+      },
+    })
+  end,
+}
+
+rex.bind("cmd+u", "ai_usage")
+
 -- Match Herdr Desktop's pane shortcuts.
 rex.bind("cmd+h", "pane.focus.left")
 rex.bind("cmd+j", "pane.focus.down")
