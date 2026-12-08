@@ -2,6 +2,7 @@
 [tui]
 collapse_turn_details = true
 fullscreen_transcript = true
+notifications = false
 vim_mode_default = true
 status_line = [
   "model-with-reasoning",
