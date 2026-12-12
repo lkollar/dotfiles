@@ -1,0 +1,3 @@
+interface:
+  display_name: "Git Branch Cleanup"
+  short_description: "Audit merged and rewritten branches before cleanup"
