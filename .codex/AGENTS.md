@@ -1,4 +1,8 @@
-- In all interactions + commit messages: be extremely concise. Sacrifice grammar for concision.
+## Communication
+
+- Lead with the answer. Use concise, plain English. Include reasoning,
+  assumptions, tradeoffs and verification details when they matter.
+- End plans with a short list of open questions, if any.
 
 ## Tool output
 
@@ -22,43 +26,16 @@
 
 ## Patching
 
-- Read the current target hunk before patching; use small, unique anchors.
-- After rejection, reread affected lines and regenerate. Never retry unchanged.
-- Check target paths; distinguish new files from existing files.
-- During parallel work, assign one editor per file; serialize shared docs.
+- Check paths and whether files exist. Read the target lines before patching.
+- Use small, unique anchors. If a patch fails, reread and revise before retrying.
+- During parallel work, assign one editor per file. Take turns on shared docs.
 
-## Plans
+## Commits
 
-- End each plan with unresolved questions list (if any).
-- Keep questions extremely concise. Sacrifice grammar for concision.
-
-## Git Commit Rules
-
-### Core format
-
-- Separate subject/body with one blank line.
-- Subject target <= 50 chars (72 absolute max).
-- Capitalize subject first word.
-- No trailing period in subject.
-- Use imperative mood.
-- Wrap body at 72 chars.
-- Body explains what + why, not how.
+- Use a capitalized imperative verb, preferably Add, Fix, Remove, Update or
+  Implement. Use a prefix only when the repo expects one.
+- Aim for 50 characters in the subject. Never exceed 72. Omit the final period.
+- Use the subject alone when the reason is obvious. Otherwise, leave a blank
+  line and explain what changed and why in short paragraphs wrapped at 72
+  characters. Skip lists of edits. If the reason is unclear, narrow the scope.
 - No AI attribution.
-
-### Personal style defaults
-
-- Prefer concise verb-led subjects.
-- Prefer these verbs: Add, Fix, Remove, Update, Implement.
-- Usually one-line commit if context obvious.
-- Add body only when non-obvious tradeoff/context exists.
-- Use prefixes only when repo convention expects them
-  (`test:`, `feat:`, `fix:`, `gh-12345:`, `[ABC-123]`).
-
-### Body quality guardrails
-
-- Do not list patch/diff items in commit body.
-- Do not enumerate files, functions, or mechanical edits.
-- Trivial change: subject only.
-- Simple non-obvious change: one short body paragraph (context + why).
-- Complex or risky change: multiple short paragraphs.
-- If why is unclear, tighten commit scope before committing.
