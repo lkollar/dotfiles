@@ -2,13 +2,15 @@
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6.1-sol",
   "defaultThinkingLevel": "high",
-  "hideThinkingBlock": false,
+  "hideThinkingBlock": true,
   "packages": [
     "git:github.com/lmilojevicc/pi-zentui",
     {
       "source": "npm:pi-subagents",
       "prompts": [],
-      "skills": ["!council-mode"]
+      "skills": [
+        "!council-mode"
+      ]
     }
   ],
   "theme": "dark",
@@ -20,18 +22,25 @@
         "model": "openai-codex/gpt-6-luna",
         "thinking": "low"
       },
-      "reviewer": { "model": "inherit" },
-      "worker": { "model": "inherit" }
+      "reviewer": {
+        "model": "inherit"
+      },
+      "worker": {
+        "model": "inherit"
+      }
     },
     "watchdog": {
       "enabled": false,
-      "children": { "enabled": false }
+      "children": {
+        "enabled": false
+      }
     }
   },
   "enabledModels": [
     "openai-codex/gpt-6-astra",
-    "openai-codex/gpt-6.1-sol",
-    "openai-codex/gpt-6.1-terra",
-    "openai-codex/gpt-6-luna"
+    "openai-codex/gpt-6-luna",
+    "openai-codex/gpt-6.2-astra",
+    "openai-codex/gpt-6.2-sol",
+    "deepseek/deepseek-flash"
   ]
 }
