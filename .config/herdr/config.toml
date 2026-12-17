@@ -2,6 +2,8 @@ onboarding = false
 [ui]
 agent_panel_sort = "spaces"
 
+status_indicators = "symbols"
+
 # $task comes from the lkk.auto-tab-title plugin. Hide the tab label when
 # the plugin named it (U+2060 marker): $task already shows that title.
 [ui.sidebar.agents]
@@ -22,7 +24,7 @@ auto_switch = false
 enabled = true
 
 [ui.toast]
-delivery = "herdr"
+delivery = "terminal"
 
 [keys]
 prefix = "ctrl+a"
