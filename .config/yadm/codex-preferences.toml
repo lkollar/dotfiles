@@ -1,4 +1,22 @@
-# Synced into Codex's local config by codex-config-sync.py.
+# Shared defaults merged into each machine's config by codex-config-sync.py.
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+plan_mode_reasoning_effort = "high"
+
+[features]
+memories = true
+
+# Each machine keeps its own memory store and version.
+[memories]
+generate_memories = true
+use_memories = true
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 4
+# Omit default_subagent_model and default_subagent_reasoning_effort to
+# clear local overrides and inherit the parent's model and effort.
+
 [tui]
 collapse_turn_details = true
 fullscreen_transcript = true
