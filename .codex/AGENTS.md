@@ -7,6 +7,19 @@
 - Print only needed fields from tool results. Never dump whole result objects or tool catalogs.
 - If output truncates, narrow the query and reread before concluding.
 
+## Rex previews
+
+- Before showing a preview, check
+  `[ -n "${REX_BLOCK:-}" ] || [ "${TERM_PROGRAM:-}" = rex ]`. If false, use
+  normal preview behavior.
+- In Rex, run `rex open "$target"` for user-facing images, HTML, PDFs, videos,
+  and other previews. Use the full-resolution file's absolute path or the
+  preview URL. Use a localhost URL for pages that need a server or local assets.
+- Always include a clickable Markdown link to the file or URL in the reply.
+  Avoid inline TUI previews unless explicitly requested.
+- If opening fails, briefly explain why and include a copyable `rex open`
+  command with the actual, shell-quoted path or URL. Keep the link.
+
 ## Patching
 
 - Read the current target hunk before patching; use small, unique anchors.
