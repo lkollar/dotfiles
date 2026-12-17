@@ -68,6 +68,7 @@
   },
   "tui": "fullscreen",
   "theme": "dark",
+  "editorMode": "vim",
   "verbose": false,
   "agentPushNotifEnabled": true
 }
