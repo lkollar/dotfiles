@@ -29,5 +29,8 @@ test-reports/
 # Herdr runtime lock
 .config/herdr/.plugins.lock
 
+# Pi stores installation state alongside shared preferences
+/.pi/agent/settings.json
+
 # Local SSH hosts
 /.ssh/config.local
