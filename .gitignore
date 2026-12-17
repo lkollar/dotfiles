@@ -34,3 +34,5 @@ test-reports/
 
 # Local SSH hosts
 /.ssh/config.local
+
+**/.claude/settings.local.json
