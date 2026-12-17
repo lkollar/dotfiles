@@ -101,3 +101,5 @@ source "$(pew shell_config)"
 
 CARGO_ENV="$HOME/.cargo/env"
 [ -e $CARGO_ENV ] && . $CARGO_ENV
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init bash)"; fi
