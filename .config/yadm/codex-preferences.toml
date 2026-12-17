@@ -6,10 +6,11 @@ plan_mode_reasoning_effort = "high"
 [features]
 memories = true
 
-# Each machine keeps its own memory store and version.
+# Share the version while keeping memory data local to each machine.
 [memories]
 generate_memories = true
 use_memories = true
+version = "v2"
 
 [agents]
 enabled = true
