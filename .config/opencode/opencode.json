@@ -1,9 +1,27 @@
 {
-    "$schema": "https://opencode.ai/config.json",
-    "autoupdate": true,
-    "formatter": true,
-    "instructions": ["~/.config/opencode/AGENTS.md"],
-    "permission": {
-        "websearch": "allow"
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": true,
+  "formatter": true,
+  "instructions": [
+    "~/.config/opencode/AGENTS.md"
+  ],
+  "permission": {
+    "websearch": "allow"
+  },
+  "mcp": {
+    "servers": {
+      "funes": {
+        "type": "local",
+        "command": [
+          "funes",
+          "mcp",
+          "lkollar/funes-memory"
+        ],
+        "environment": {
+          "HF_HUB_USER_AGENT_ORIGIN": "funes; agent/opencode"
+        },
+        "disabled": false
+      }
     }
+  }
 }

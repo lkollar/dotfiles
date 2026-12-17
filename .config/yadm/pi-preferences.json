@@ -11,7 +11,8 @@
       "skills": [
         "!council-mode"
       ]
-    }
+    },
+    "../../.funes/agents/pi"
   ],
   "theme": "dark",
   "subagents": {

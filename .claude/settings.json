@@ -52,13 +52,20 @@
     "pyright-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "html-plan@claude-community": true,
-    "cc-plugin-you-should-know@builtin": true
+    "cc-plugin-you-should-know@builtin": true,
+    "funes@huggingface": true
   },
   "extraKnownMarketplaces": {
     "claude-community": {
       "source": {
         "source": "github",
         "repo": "anthropics/claude-plugins-community"
+      }
+    },
+    "huggingface": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/lkollar/.funes/agents/claude/claude-plugin"
       }
     }
   },
