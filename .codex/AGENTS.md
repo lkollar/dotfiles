@@ -13,12 +13,18 @@
 
 ## Rex previews
 
-- Before showing a preview, check
-  `[ -n "${REX_BLOCK:-}" ] || [ "${TERM_PROGRAM:-}" = rex ]`. If false, use
-  normal preview behavior.
-- In Rex, run `rex open "$target"` for user-facing images, HTML, PDFs, videos,
-  and other previews. Use the full-resolution file's absolute path or the
-  preview URL. Use a localhost URL for pages that need a server or local assets.
+- Use Rex for user-facing previews when `REX_BLOCK` is set and nonempty in
+  the agent shell or the user explicitly requests Rex. Otherwise use normal
+  preview behavior. The shared daemon can report the wrong `TERM_PROGRAM`.
+  Never infer the originating pane from focus or a running Rex server.
+- Run `rex open "$target"` with the thread's `REX_BLOCK` and `REX_SERVER`
+  intact. If `rex` is missing from PATH on macOS, use
+  `"/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"`.
+  Request escalation for the open command if the sandbox blocks the Rex socket.
+- Pass existing preview URLs directly. For files on the same Mac, Rex rejects
+  local paths and `file://` URLs. Serve the full-resolution file and required
+  assets on `127.0.0.1` and open the HTTP URL. Expose only the preview files
+  and keep the link usable. From a remote host, pass the absolute file path.
 - Always include a clickable Markdown link to the file or URL in the reply.
   Avoid inline TUI previews unless explicitly requested.
 - If opening fails, briefly explain why and include a copyable `rex open`

@@ -1,0 +1,39 @@
+#!/bin/zsh -f
+# Remove this launcher before resolving codex or forwarding PATH to its tools.
+path=("${(@)path:#${0:A:h}}")
+if [[ -z ${REX_BLOCK:-} || -n ${CODEX_THREAD_ID:-} ]]; then
+    exec codex "$@"
+fi
+
+# Leave other CLI commands and explicit connection choices alone.
+local -a argv_copy=("$@")
+while (( $# )); do
+    case $1 in
+        --) break ;;
+        --remote|--remote=*|--no-daemon|--cloud|--oss|--help|-h|--version|-V)
+            exec codex "${argv_copy[@]}" ;;
+        -C|--cd|-m|--model|-i|--image|-a|--ask-for-approval|-s|--sandbox|\
+        -c|--config|--enable|--disable|-p|--profile|--add-dir|--local-provider)
+            (( $# > 1 )) && shift ;;
+        exec|e|review|login|logout|mcp|plugin|app-server|remote-control|app|\
+        completion|update|doctor|sandbox|debug|queue|archive|delete|migrate-rollouts|\
+        migrate-nfs-db|unarchive|exec-server|features|help)
+            exec codex "${argv_copy[@]}" ;;
+    esac
+    shift
+done
+
+# -c alone skips the shared daemon. Send the pane's environment per thread.
+args=(--remote unix://)
+for key in REX_BLOCK REX_SERVER TERM_PROGRAM PATH; do
+    value=${(P)key}
+    if [[ $value == *[[:cntrl:]]* ]]; then
+        print -u2 "codex: invalid control character in $key"
+        exit 2
+    fi
+    # Escape TOML basic strings.
+    value=${value//\\/\\\\}
+    value=${value//\"/\\\"}
+    args+=(-c "shell_environment_policy.set.$key=\"$value\"")
+done
+exec codex "${args[@]}" "${argv_copy[@]}"
