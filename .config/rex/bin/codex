@@ -1,4 +1,4 @@
-#!/bin/zsh -f
+#!/usr/bin/env -S zsh -f
 # Remove this launcher before resolving codex or forwarding PATH to its tools.
 path=("${(@)path:#${0:A:h}}")
 if [[ -z ${REX_BLOCK:-} || -n ${CODEX_THREAD_ID:-} ]]; then
