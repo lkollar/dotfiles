@@ -25,8 +25,9 @@ vim.api.nvim_create_autocmd("BufReadCmd", {
   end,
 })
 
--- Use OSC52 clipboard for yanks over SSH/tmux, platform clipboard tools for local
-local is_ssh = os.getenv("SSH_CONNECTION") ~= nil or os.getenv("SSH_CLIENT") ~= nil
+-- Rex can start remote shells without SSH variables.
+local use_osc52 = not vim.g.neovide
+  and (vim.env.SSH_CONNECTION ~= nil or vim.env.SSH_CLIENT ~= nil or (vim.env.REX_BLOCK or "") ~= "")
 
 local function detect_clipboard_tool()
   local function has(bin)
@@ -131,45 +132,29 @@ local function make_copy_fn(tool)
   return nil
 end
 
-if is_ssh then
-  local function osc52_copy(lines, regtype)
-    local text = table.concat(lines, "\n")
-    if regtype == "V" then
-      text = text .. "\n"
-    end
-    if text == "" then
-      return
-    end
-    vim.fn.system("~/.local/bin/osc52-copy", text)
-  end
-
-  vim.g.clipboard = {
-    name = "osc52",
-    copy = {
-      ["+"] = osc52_copy,
-      ["*"] = osc52_copy,
-    },
-    paste = (function()
-      local tool = detect_clipboard_tool()
-      local paste_fn = make_paste_fn(tool)
-      return {
-        ["+"] = paste_fn,
-        ["*"] = paste_fn,
-      }
-    end)(),
-  }
+local tool = detect_clipboard_tool()
+local paste_fn = make_paste_fn(tool)
+local copy_fn
+if use_osc52 then
+  -- Keep deletes local. Explicit clipboard registers already use the provider below.
+  vim.opt.clipboard = ""
+  copy_fn = require("vim.ui.clipboard.osc52").copy("+")
+  vim.api.nvim_create_autocmd("TextYankPost", {
+    group = vim.api.nvim_create_augroup("Osc52Yank", { clear = true }),
+    callback = function()
+      local event = vim.v.event
+      if event.operator == "y" and event.regname ~= "+" and event.regname ~= "*" then
+        copy_fn(event.regcontents)
+      end
+    end,
+  })
 else
-  local tool = detect_clipboard_tool()
-  local copy_fn = make_copy_fn(tool)
-  local paste_fn = make_paste_fn(tool)
+  copy_fn = make_copy_fn(tool)
+end
 
-  if not copy_fn then
-    vim.notify("No clipboard tool found (pbcopy, win32yank, wl-clipboard, xclip, xsel)", vim.log.levels.WARN)
-    return
-  end
-
+if copy_fn then
   vim.g.clipboard = {
-    name = tool,
+    name = use_osc52 and "osc52" or tool,
     copy = {
       ["+"] = copy_fn,
       ["*"] = copy_fn,
@@ -179,6 +164,8 @@ else
       ["*"] = paste_fn,
     },
   }
+else
+  vim.notify("No clipboard tool found (pbcopy, win32yank, wl-clipboard, xclip, xsel)", vim.log.levels.WARN)
 end
 
 -- Allow clipboard copy paste in neovide
